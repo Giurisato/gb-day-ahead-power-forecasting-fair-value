@@ -1,0 +1,8 @@
+column,missing_count,missing_pct
+load_forecast,121,0.2400746016944108
+day_ahead_price,111,0.22023372552131903
+solar_generation,55,0.10912481895200492
+wind_generation,41,0.08134759230967639
+data_source,0,0.0
+market,0,0.0
+timestamp,0,0.0

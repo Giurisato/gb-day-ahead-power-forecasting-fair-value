@@ -1,0 +1,55 @@
+[
+  {
+    "logged_at_utc": "2026-04-08T02:37:40.896192+00:00",
+    "model_name": "gpt-5.4-mini",
+    "payload": {
+      "generated_at_utc": "2026-04-08T02:37:40.895988+00:00",
+      "trading_view": {
+        "date": "2020-09-30",
+        "forecast_baseload": 47.93069233279432,
+        "forecast_baseload_lower_80": 42.26974118503639,
+        "forecast_baseload_upper_80": 53.85955421481985,
+        "market_reference_baseload": 53.97439583333333,
+        "forecast_vs_market_baseload": -6.04370350053901,
+        "forecast_peak": 53.085511336130836,
+        "market_reference_peak": 57.686791666666664,
+        "forecast_offpeak": 41.48716857862368,
+        "market_reference_offpeak": 50.262,
+        "forecast_peak_offpeak_spread": 11.598342757507154,
+        "ref_peak_offpeak_spread": 7.424791666666667,
+        "forecast_vs_market_spread": 4.173551090840488,
+        "direction_view_market": "bearish",
+        "shape_view_market": "peak-led",
+        "signal_to_uncertainty": 0.521466867930304,
+        "conviction_market": "medium"
+      },
+      "qa_summary": {
+        "source": "OPSD time_series_60min_singleindex.csv",
+        "market": "GB_GBN",
+        "selected_window": "last usable 24 months",
+        "missingness_comment": "Complete-case filtering removed 154 timestamps (0.88%) from the selected modelling window. Missing timestamps were clustered in a small number of source-gap episodes rather than spread widely across the series.",
+        "duplicate_timestamps": 0
+      },
+      "model_summary": {
+        "baseline_name": "same hour previous day",
+        "baseline_mae": 6.452441757593631,
+        "baseline_rmse": 10.683421540519905,
+        "tuned_model_name": "HistGradientBoostingRegressor",
+        "tuned_model_mae": 4.388188785760803,
+        "cv_comment": "Main holdout improvement is clear, but time-series CV was mixed across folds, so forecast stability should not be over-claimed."
+      },
+      "invalidation_conditions": [
+        "material weather revision",
+        "wind or solar forecast revision",
+        "demand revision",
+        "outage or derating update",
+        "interconnector flow change"
+      ],
+      "additional_context": {
+        "benchmark_note": "Directional and shape views are expressed versus a market-aware proxy reference, not versus the naive baseline.",
+        "trading_note": "This is a trader-facing analytical view, not a production trading signal."
+      }
+    },
+    "prompt_text": "You are writing a short analyst-style daily note for a European power fair-value prototype.\nUse only the structured information provided. Do not invent extra data, prices, outages, flows, or market events.\nKeep the tone practical, concise, and professional. It should read like a brief internal desk note, not like an academic summary or a chatbot answer.\n\nWrite exactly four sections with these headings:\n1. Daily fair-value view\n2. Shape view\n3. Confidence\n4. Key invalidation risks\n\nWriting rules:\n- Use plain professional English.\n- Keep the whole note to roughly 90-130 words.\n- Write in full sentences.\n- Do not use bullet points inside the sections.\n- Do not mechanically repeat raw labels.\n- Avoid fragment lines such as 'Bearish versus the market reference.' or 'Peak-led.'\n- In the first section, state the directional view naturally versus the market-aware reference and include the baseload forecast, reference level, and 80% interval if available.\n- In the second section, explain whether the day looks more peak-led, more broad-based, or close to the reference shape.\n- If the raw shape label is neutral-shape, describe it as close to reference or broadly balanced rather than repeating the label.\n- If the shape is peak-led or broad-based, do not soften it with wording that makes it sound neutral unless the signal is explicitly close to reference.\n- In the third section, reflect the conviction level naturally. Low conviction should sound cautious; medium conviction should sound usable but not strong; high conviction should sound more actionable.\n- If model validation was mixed, mention that briefly without overstating confidence.\n- In the fourth section, mention the main invalidation risks in one compact sentence.\n- The final note should sound like something a human analyst would actually send internally.\n\nStructured input:\n{\n  \"generated_at_utc\": \"2026-04-08T02:37:40.895988+00:00\",\n  \"trading_view\": {\n    \"date\": \"2020-09-30\",\n    \"forecast_baseload\": 47.93069233279432,\n    \"forecast_baseload_lower_80\": 42.26974118503639,\n    \"forecast_baseload_upper_80\": 53.85955421481985,\n    \"market_reference_baseload\": 53.97439583333333,\n    \"forecast_vs_market_baseload\": -6.04370350053901,\n    \"forecast_peak\": 53.085511336130836,\n    \"market_reference_peak\": 57.686791666666664,\n    \"forecast_offpeak\": 41.48716857862368,\n    \"market_reference_offpeak\": 50.262,\n    \"forecast_peak_offpeak_spread\": 11.598342757507154,\n    \"ref_peak_offpeak_spread\": 7.424791666666667,\n    \"forecast_vs_market_spread\": 4.173551090840488,\n    \"direction_view_market\": \"bearish\",\n    \"shape_view_market\": \"peak-led\",\n    \"signal_to_uncertainty\": 0.521466867930304,\n    \"conviction_market\": \"medium\"\n  },\n  \"qa_summary\": {\n    \"source\": \"OPSD time_series_60min_singleindex.csv\",\n    \"market\": \"GB_GBN\",\n    \"selected_window\": \"last usable 24 months\",\n    \"missingness_comment\": \"Complete-case filtering removed 154 timestamps (0.88%) from the selected modelling window. Missing timestamps were clustered in a small number of source-gap episodes rather than spread widely across the series.\",\n    \"duplicate_timestamps\": 0\n  },\n  \"model_summary\": {\n    \"baseline_name\": \"same hour previous day\",\n    \"baseline_mae\": 6.452441757593631,\n    \"baseline_rmse\": 10.683421540519905,\n    \"tuned_model_name\": \"HistGradientBoostingRegressor\",\n    \"tuned_model_mae\": 4.388188785760803,\n    \"cv_comment\": \"Main holdout improvement is clear, but time-series CV was mixed across folds, so forecast stability should not be over-claimed.\"\n  },\n  \"invalidation_conditions\": [\n    \"material weather revision\",\n    \"wind or solar forecast revision\",\n    \"demand revision\",\n    \"outage or derating update\",\n    \"interconnector flow change\"\n  ],\n  \"additional_context\": {\n    \"benchmark_note\": \"Directional and shape views are expressed versus a market-aware proxy reference, not versus the naive baseline.\",\n    \"trading_note\": \"This is a trader-facing analytical view, not a production trading signal.\"\n  }\n}"
+  }
+]

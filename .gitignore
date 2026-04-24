@@ -1,0 +1,9 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+.vscode/
+.pytest_cache/
+.DS_Store
+*.Zone.Identifier
+data/raw/time_series_60min_singleindex.csv
